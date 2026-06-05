@@ -13,7 +13,7 @@
 
 ## Related Issue
 <!-- Link to any related issue(s) using #issue_number -->
-Closes #
+<!-- Closes #issue_number -->
 
 ## Testing
 <!-- Describe how you tested your changes. -->
