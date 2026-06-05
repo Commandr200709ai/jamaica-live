@@ -1,0 +1,4 @@
+[flake8]
+exclude = .git,__pycache__,venv,.venv,scripts/*.ps1,scripts/*.bat
+max-line-length = 100
+ignore = E501,W503
