@@ -17,7 +17,7 @@ Copy `.env.local.example` to `.env.local` and fill secrets before running.
 
 ## Run
 ```powershell
-python -m apps.my-draft-app.main
+python -m apps.my_draft_app.main
 ```
 
 ## Next steps
