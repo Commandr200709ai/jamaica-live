@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Projects Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>AI Projects Assistant</h1>
+    <div id="chat" class="chat"></div>
+    <form id="chat-form">
+      <input id="message" type="text" placeholder="Ask the assistant..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script>
+    const chatBox = document.getElementById('chat');
+    const form = document.getElementById('chat-form');
+    const messageInput = document.getElementById('message');
+
+    function appendMessage(role, text) {
+      const message = document.createElement('div');
+      message.className = `message ${role}`;
+      message.innerText = text;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage(text) {
+      appendMessage('user', text);
+      const response = await fetch('/api/respond', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      });
+      const data = await response.json();
+      appendMessage('assistant', data.message);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+      messageInput.value = '';
+      await sendMessage(text);
+    });
+  </script>
+</body>
+</html>

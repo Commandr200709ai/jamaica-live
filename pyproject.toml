@@ -1,0 +1,22 @@
+[project]
+name = "ai-projects-workspace"
+version = "0.1.0"
+description = "Modular AI tooling workspace with starter app and documentation."
+authors = ["AI Projects Team <team@example.com>"]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+start-assistant = "apps.assistant.main:main"
+start-assistant-api = "apps.assistant.api:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
